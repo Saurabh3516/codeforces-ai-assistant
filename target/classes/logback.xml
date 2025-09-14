@@ -11,5 +11,5 @@
     </root>
 
     <!-- Set our application to DEBUG level -->
-    <logger name="com.saurabh.codeforces.assistant" level="DEBUG"/>
+    <logger name="com.codeforces.ai.assistant" level="DEBUG"/>
 </configuration>

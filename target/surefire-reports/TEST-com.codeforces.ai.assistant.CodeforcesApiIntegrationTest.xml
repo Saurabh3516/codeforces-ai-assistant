@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.722" tests="3" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.881" tests="3" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -13,7 +13,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire/surefirebooter-20250914204552948_3.jar /Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire 2025-09-14T20-45-52_909-jvmRun1 surefire-20250914204552948_1tmp surefire_0-20250914204552948_2tmp"/>
+    <property name="sun.java.command" value="/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire/surefirebooter-20250914204921223_3.jar /Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire 2025-09-14T20-49-21_184-jvmRun1 surefire-20250914204921223_1tmp surefire_0-20250914204921223_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/test-classes:/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/classes:/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/../codeforces-api/target/codeforces-api-0.0.1-with-dependencies.jar:/Users/saurabhmishr/.m2/repository/io/modelcontextprotocol/sdk/mcp/0.13.0-SNAPSHOT/mcp-0.13.0-SNAPSHOT.jar:/Users/saurabhmishr/.m2/repository/io/projectreactor/reactor-core/3.7.0/reactor-core-3.7.0.jar:/Users/saurabhmishr/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:/Users/saurabhmishr/.m2/repository/com/networknt/json-schema-validator/1.5.7/json-schema-validator-1.5.7.jar:/Users/saurabhmishr/.m2/repository/com/ethlo/time/itu/1.10.3/itu-1.10.3.jar:/Users/saurabhmishr/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.3/jackson-dataformat-yaml-2.18.3.jar:/Users/saurabhmishr/.m2/repository/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar:/Users/saurabhmishr/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/saurabhmishr/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/saurabhmishr/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar:/Users/saurabhmishr/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar:/Users/saurabhmishr/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/Users/saurabhmishr/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/Users/saurabhmishr/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/saurabhmishr/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/saurabhmishr/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/saurabhmishr/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/saurabhmishr/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/saurabhmishr/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/saurabhmishr/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/Users/saurabhmishr/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/Users/saurabhmishr/.m2/repository/net/bytebuddy/byte-buddy/1.12.21/byte-buddy-1.12.21.jar:/Users/saurabhmishr/.m2/repository/org/mockito/mockito-core/5.5.0/mockito-core-5.5.0.jar:/Users/saurabhmishr/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.6/byte-buddy-agent-1.14.6.jar:/Users/saurabhmishr/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -29,7 +29,7 @@
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire/surefirebooter-20250914204552948_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/saurabhmishr/Desktop/MCP/CF MCP Project/codeforces-ai-assistant/target/surefire/surefirebooter-20250914204921223_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.6+8-LTS-188"/>
     <property name="user.name" value="saurabhmishr"/>
@@ -55,15 +55,15 @@
     <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="testCodeforcesApiImport" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.109">
+  <testcase name="testCodeforcesApiImport" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.105">
     <system-out><![CDATA[✅ Codeforces API integration successful!
 ]]></system-out>
   </testcase>
-  <testcase name="testCodeforcesApiInstantiation" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.001">
+  <testcase name="testCodeforcesApiInstantiation" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0">
     <system-out><![CDATA[✅ CodeforcesApi instance created successfully!
 ]]></system-out>
   </testcase>
-  <testcase name="testFetchUserDetails" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.604">
+  <testcase name="testFetchUserDetails" classname="com.codeforces.ai.assistant.CodeforcesApiIntegrationTest" time="0.766">
     <system-out><![CDATA[✅ Successfully fetched user details:
    Handle: tourist
    Rating: 3619
