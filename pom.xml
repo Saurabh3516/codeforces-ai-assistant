@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.saurabh</groupId>
+    <groupId>com.codeforces.ai</groupId>
     <artifactId>codeforces-ai-assistant</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -128,7 +128,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.saurabh.codeforces.assistant.Main</mainClass>
+                            <mainClass>com.codeforces.ai.assistant.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -140,7 +140,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.saurabh.codeforces.assistant.Main</mainClass>
+                    <mainClass>com.codeforces.ai.assistant.Main</mainClass>
                     <includeProjectDependencies>true</includeProjectDependencies>
                     <includePluginDependencies>false</includePluginDependencies>
                 </configuration>

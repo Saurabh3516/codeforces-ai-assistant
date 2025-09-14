@@ -1,4 +1,4 @@
-package com.saurabh.codeforces.assistant;
+package com.codeforces.ai.assistant;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

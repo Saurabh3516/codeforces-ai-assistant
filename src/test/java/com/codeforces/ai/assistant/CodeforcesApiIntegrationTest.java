@@ -1,4 +1,4 @@
-package com.saurabh.codeforces.assistant;
+package com.codeforces.ai.assistant;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
