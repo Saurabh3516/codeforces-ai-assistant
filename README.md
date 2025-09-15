@@ -27,7 +27,7 @@ This project integrates with the Codeforces API to provide intelligent assistanc
 
 ## Getting Started
 
-Coming soon...
+Coming soon....
 
 ## Contributing
 
