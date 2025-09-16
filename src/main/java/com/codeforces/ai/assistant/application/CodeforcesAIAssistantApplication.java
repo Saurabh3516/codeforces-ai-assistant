@@ -1,4 +1,4 @@
-package com.codeforces.ai.assistant.codeforcesAIAssistantApplication;
+package com.codeforces.ai.assistant.application;
 
 import com.codeforces.ai.assistant.server.CodeforcesAIAssistantServer;
 import org.slf4j.Logger;

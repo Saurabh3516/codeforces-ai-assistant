@@ -16,5 +16,5 @@ echo ""
 
 # Maven exec with debug flags
 /Users/saurabhmishr/Desktop/Configurations/maven-3.9.10/apache-maven-3.9.10/bin/mvn -q exec:java \
-  -Dexec.mainClass="com.codeforces.ai.assistant.codeforcesAIAssistantApplication.Main" \
+  -Dexec.mainClass="com.codeforces.ai.assistant.application.Main" \
   -Dexec.args="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:$DEBUG_PORT"

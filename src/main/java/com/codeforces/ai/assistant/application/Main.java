@@ -1,4 +1,4 @@
-package com.codeforces.ai.assistant.codeforcesAIAssistantApplication;
+package com.codeforces.ai.assistant.application;
 
 /**
  * Main entry point for the Codeforces AI Assistant MCP Server
