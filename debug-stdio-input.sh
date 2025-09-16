@@ -30,7 +30,7 @@ trap cleanup EXIT
         # Forward the line to the actual server
         echo "$line"
     done < "$PIPE_FILE"
-} | /Users/saurabhmishr/Desktop/Configurations/maven-3.9.10/apache-maven-3.9.10/bin/mvn -q exec:java -Dexec.mainClass="com.codeforces.ai.assistant.codeforcesAIAssistantApplication.Main" &
+} | /Users/saurabhmishr/Desktop/Configurations/maven-3.9.10/apache-maven-3.9.10/bin/mvn -q exec:java -Dexec.mainClass="com.codeforces.ai.assistant.application.Main" &
 
 # Redirect all stdin to our pipe for logging
 cat > "$PIPE_FILE"
