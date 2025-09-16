@@ -129,7 +129,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.codeforces.ai.assistant.Main</mainClass>
+                            <mainClass>com.codeforces.ai.assistant.codeforcesAIAssistantApplication.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -141,7 +141,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.codeforces.ai.assistant.Main</mainClass>
+                    <mainClass>com.codeforces.ai.assistant.codeforcesAIAssistantApplication.Main</mainClass>
                     <includeProjectDependencies>true</includeProjectDependencies>
                     <includePluginDependencies>false</includePluginDependencies>
                 </configuration>

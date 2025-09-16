@@ -15,6 +15,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static com.codeforces.ai.assistant.constants.Constants.HANDLE;
+import static com.codeforces.ai.assistant.constants.ToolsConstants.GET_USER_DETAILS_SCHEMA;
+import static com.codeforces.ai.assistant.constants.ToolsConstants.GET_USER_DETAILS_TOOL_NAME;
+
 /**
  * MCP Tool for getting comprehensive Codeforces user details
  * 
@@ -29,21 +33,18 @@ public class GetUserDetailsTool {
     private final ObjectMapper objectMapper;
     // Tool definition
     private final Tool tool;
-    
+
     public GetUserDetailsTool(CodeforcesService codeforcesService) {
         this.codeforcesService = codeforcesService;
         this.objectMapper = new ObjectMapper();
-        
-        // Define the tool schema
-        String inputSchema = "{ \"type\": \"object\", \"properties\": {\"handle\": {\"type\": \"string\",\"description\": \"Codeforces username/handle to get details for\",\"minLength\": 1,\"maxLength\": 24}},\"required\": [\"handle\"],\"additionalProperties\": false }";
-        
+
         this.tool = new Tool(
-            "get_user_details",
-            "Retrieve comprehensive information about a Codeforces user including rating, country, organization, achievements, and profile details.",
-            inputSchema
+                GET_USER_DETAILS_TOOL_NAME,
+                "Retrieve comprehensive information about a Codeforces user including rating, country, organization, achievements, and profile details.",
+                GET_USER_DETAILS_SCHEMA
         );
-        
-        logger.info("✅ GetUserDetailsTool initialized");
+
+        logger.info("GetUserDetailsTool initialized");
     }
     
     public Tool getTool() {
@@ -55,7 +56,7 @@ public class GetUserDetailsTool {
      */
     public Mono<CallToolResult> handle(McpAsyncServerExchange exchange, CallToolRequest request) {
         return Mono.fromCallable(() -> {
-            logger.info("🔍 Processing get_user_details request");
+            logger.info("Processing get_user_details request");
             
             try {
                 // Parse and validate input
@@ -64,7 +65,7 @@ public class GetUserDetailsTool {
                     new TypeReference<Map<String, Object>>() {}
                 );
                 
-                String handle = (String) arguments.get("handle");
+                String handle = (String) arguments.get(HANDLE);
                 if (handle == null || handle.trim().isEmpty()) {
                     return createErrorResult("Handle is required and cannot be empty");
                 }
@@ -84,7 +85,7 @@ public class GetUserDetailsTool {
                 // Build comprehensive user details response
                 String userDetails = buildUserDetailsResponse(user);
                 
-                logger.info("✅ Successfully retrieved user details for: {}", handle);
+                logger.info("Successfully retrieved user details for: {}", handle);
                 
                 return new CallToolResult(
                     List.of(new TextContent(userDetails)),
@@ -92,11 +93,11 @@ public class GetUserDetailsTool {
                 );
                 
             } catch (CodeforcesApiException e) {
-                logger.error("❌ Codeforces API error: {}", e.getMessage());
+                logger.error("Codeforces API error: {}", e.getMessage());
                 return createErrorResult("Failed to fetch user data: " + e.getMessage());
                 
             } catch (Exception e) {
-                logger.error("❌ Unexpected error processing request: {}", e.getMessage(), e);
+                logger.error("Unexpected error processing request: {}", e.getMessage(), e);
                 return createErrorResult("Internal error: " + e.getMessage());
             }
         });
@@ -108,10 +109,10 @@ public class GetUserDetailsTool {
     private String buildUserDetailsResponse(User user) {
         StringBuilder response = new StringBuilder();
         
-        response.append("# 🏆 Codeforces User Profile\n\n");
+        response.append("#Codeforces User Profile\n\n");
         
         // Basic Information
-        response.append("## 📋 Basic Information\n");
+        response.append("## Basic Information\n");
         response.append("**Handle:** ").append(user.getHandle()).append("\n");
         
         if (user.getFirstName() != null && !user.getFirstName().isEmpty()) {
@@ -127,7 +128,7 @@ public class GetUserDetailsTool {
         }
         
         // Profile & Avatar
-        response.append("\n## 🖼️ Profile\n");
+        response.append("\n## Profile\n");
         if (user.getAvatar() != null && !user.getAvatar().isEmpty()) {
             response.append("**Profile Picture:** ").append(user.getAvatar()).append("\n");
         }
@@ -138,7 +139,7 @@ public class GetUserDetailsTool {
         
         // Location & Organization
         if (user.getCountry() != null || user.getCity() != null || user.getOrganization() != null) {
-            response.append("\n## 🌍 Location & Organization\n");
+            response.append("\n## Location & Organization\n");
             
             if (user.getCountry() != null && !user.getCountry().isEmpty()) {
                 response.append("**Country:** ").append(user.getCountry()).append("\n");
@@ -154,7 +155,7 @@ public class GetUserDetailsTool {
         }
         
         // Competitive Programming Stats
-        response.append("\n## 🏅 Competitive Programming Stats\n");
+        response.append("\n## Competitive Programming Stats\n");
         
         if (user.getRating() != 0) {
             response.append("**Current Rating:** ").append(user.getRating()).append("\n");
@@ -174,7 +175,7 @@ public class GetUserDetailsTool {
         
         // Registration & Activity
         if (user.getRegistrationTimeSeconds() != 0) {
-            response.append("\n## 📅 Account Information\n");
+            response.append("\n## Account Information\n");
             response.append("**Registration Date:** ").append(
                 java.time.Instant.ofEpochSecond(user.getRegistrationTimeSeconds())
                     .toString().substring(0, 10)
@@ -189,7 +190,7 @@ public class GetUserDetailsTool {
         }
         
         // Contribution & Friends
-        response.append("\n## 🤝 Community\n");
+        response.append("\n## Community\n");
         response.append("**Contribution:** ").append(user.getContribution()).append("\n");
         
         if (user.getFriendOfCount() > 0) {
@@ -207,7 +208,7 @@ public class GetUserDetailsTool {
      */
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(" Error: " + errorMessage)),
             true
         );
     }

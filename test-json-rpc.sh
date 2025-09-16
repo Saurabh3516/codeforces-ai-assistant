@@ -35,7 +35,7 @@ echo ""
     # Small delay to allow processing
     sleep 1
     
-} | timeout 5s /Users/saurabhmishr/Desktop/Configurations/maven-3.9.10/apache-maven-3.9.10/bin/mvn -q exec:java -Dexec.mainClass="com.codeforces.ai.assistant.Main"
+} | timeout 5s /Users/saurabhmishr/Desktop/Configurations/maven-3.9.10/apache-maven-3.9.10/bin/mvn -q exec:java -Dexec.mainClass="com.codeforces.ai.assistant.codeforcesAIAssistantApplication.Main"
 
 echo ""
 echo "🔍 If you see JSON responses above, the server works correctly!"
