@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <!-- MCP Stdio Transport: All logs MUST go to stderr, not stdout -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
         <encoder>
             <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>
     </appender>
 
-    <root level="INFO">
-        <appender-ref ref="CONSOLE"/>
+    <root level="WARN">
+        <appender-ref ref="STDERR"/>
     </root>
 
-    <!-- Set our application to DEBUG level -->
-    <logger name="com.codeforces.ai.assistant" level="DEBUG"/>
+    <!-- Set our application to INFO level for MCP production -->
+    <logger name="com.codeforces.ai.assistant" level="INFO"/>
+    
+    <!-- Suppress Jackson JSON parsing errors for empty input -->
+    <logger name="com.fasterxml.jackson" level="OFF"/>
+    
+    <!-- Reduce MCP transport error noise -->
+    <logger name="io.modelcontextprotocol.server.transport.StdioServerTransportProvider" level="OFF"/>
 </configuration>

@@ -20,20 +20,18 @@
         <!-- Dependencies versions -->
         <junit.version>5.10.0</junit.version>
         <assertj.version>3.24.2</assertj.version>
-        <mockito.version>5.5.0</mockito.version>
+        <mockito.version>5.12.0</mockito.version>
         <slf4j.version>2.0.9</slf4j.version>
         <logback.version>1.4.11</logback.version>
         <jackson.version>2.15.2</jackson.version>
     </properties>
 
     <dependencies>
-        <!-- Codeforces API dependency (local JAR) -->
+        <!-- Codeforces API dependency -->
         <dependency>
             <groupId>ru.covariance</groupId>
             <artifactId>codeforces-api</artifactId>
             <version>0.0.1</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../codeforces-api/target/codeforces-api-0.0.1-with-dependencies.jar</systemPath>
         </dependency>
 
         <!-- MCP Java SDK dependency -->
@@ -118,6 +116,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.0.0</version>
+                <configuration>
+                    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
+                </configuration>
             </plugin>
 
             <!-- Maven JAR Plugin -->

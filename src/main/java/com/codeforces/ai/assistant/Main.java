@@ -1,27 +1,29 @@
 package com.codeforces.ai.assistant;
 
+import com.codeforces.ai.assistant.server.CodeforcesAIAssistantServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Main entry point for the Codeforces AI Assistant
+ * Main entry point for the Codeforces AI Assistant MCP Server
+ * 
+ * This application provides an MCP (Model Context Protocol) server that enables
+ * AI assistants to interact with the Codeforces competitive programming platform.
  */
 public class Main {
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
-        logger.info("🚀 Starting Codeforces AI Assistant...");
+        logger.info("🚀 Starting Codeforces AI Assistant MCP Server...");
         
         try {
             // Test Codeforces API availability
             Class.forName("ru.covariance.codeforcesapi.CodeforcesApi");
             logger.info("✅ Codeforces API loaded successfully");
             
-            // TODO: Initialize MCP server
-            // TODO: Set up Codeforces API integration
-            // TODO: Start serving requests
-            
-            logger.info("✅ Codeforces AI Assistant is ready!");
+            // Initialize and start the MCP server
+            CodeforcesAIAssistantServer server = new CodeforcesAIAssistantServer();
+            server.start();
             
         } catch (ClassNotFoundException e) {
             logger.error("❌ Failed to load Codeforces API: {}", e.getMessage());
