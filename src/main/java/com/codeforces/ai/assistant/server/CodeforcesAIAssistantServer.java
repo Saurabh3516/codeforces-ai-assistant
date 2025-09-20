@@ -2,6 +2,7 @@ package com.codeforces.ai.assistant.server;
 
 import com.codeforces.ai.assistant.services.CodeforcesService;
 import com.codeforces.ai.assistant.tools.GetUserDetailsTool;
+import com.codeforces.ai.assistant.tools.SearchProblemsTool;
 import io.modelcontextprotocol.server.McpServer;
 import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
 import io.modelcontextprotocol.spec.McpSchema.Implementation;
@@ -24,6 +25,7 @@ public class CodeforcesAIAssistantServer {
     
     private final CodeforcesService codeforcesService;
     private final GetUserDetailsTool getUserDetailsTool;
+    private final SearchProblemsTool searchProblemsTool;
 
     public CodeforcesAIAssistantServer() {
         // Initialize Codeforces API (no authentication for public endpoints)
@@ -34,6 +36,7 @@ public class CodeforcesAIAssistantServer {
 
         // Initialize tools
         this.getUserDetailsTool = new GetUserDetailsTool(codeforcesService);
+        this.searchProblemsTool = new SearchProblemsTool(codeforcesService);
 
         logger.info("Codeforces AI Assistant Server initialized");
     }
@@ -70,11 +73,16 @@ public class CodeforcesAIAssistantServer {
                             getUserDetailsTool.getTool(),
                             getUserDetailsTool::handle
                     )
+                    .toolCall(
+                            searchProblemsTool.getTool(),
+                            searchProblemsTool::handle
+                    )
                     .build();
 
             logger.info("MCP Server built successfully!");
             logger.info("Available tools:");
             logger.info("- get_user_details: Get comprehensive user information from Codeforces");
+            logger.info("- search_problems: Search for problems by tags and difficulty rating");
             logger.info("Server is running on stdio transport - ready for MCP client connections");
             logger.info("Waiting for JSON-RPC messages on stdin...");
 

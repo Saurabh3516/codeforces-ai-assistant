@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "handle": {
+      "type": "string",
+      "description": "Codeforces username/handle to get details for",
+      "minLength": 1,
+      "maxLength": 24
+    }
+  },
+  "required": ["handle"],
+  "additionalProperties": false
+}

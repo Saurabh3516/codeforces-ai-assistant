@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Filter problems by tags (e.g., implementation, math, dp, greedy, strings)",
+      "maxItems": 5
+    },
+    "min_rating": {
+      "type": "integer",
+      "description": "Minimum problem difficulty rating (filtered locally)"
+    },
+    "max_rating": {
+      "type": "integer",
+      "description": "Maximum problem difficulty rating (filtered locally)"
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Maximum number of problems to return",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 20
+    }
+  },
+  "additionalProperties": false
+}

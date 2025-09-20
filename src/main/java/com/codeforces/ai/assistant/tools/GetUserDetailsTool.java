@@ -4,7 +4,10 @@ import com.codeforces.ai.assistant.services.CodeforcesService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.server.McpAsyncServerExchange;
-import io.modelcontextprotocol.spec.McpSchema.*;
+import io.modelcontextprotocol.spec.McpSchema.Tool;
+import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+import io.modelcontextprotocol.spec.McpSchema.TextContent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
@@ -15,9 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static com.codeforces.ai.assistant.constants.Constants.HANDLE;
-import static com.codeforces.ai.assistant.constants.ToolsConstants.GET_USER_DETAILS_SCHEMA;
-import static com.codeforces.ai.assistant.constants.ToolsConstants.GET_USER_DETAILS_TOOL_NAME;
+import static com.codeforces.ai.assistant.constants.ToolsConstants.*;
 
 /**
  * MCP Tool for getting comprehensive Codeforces user details
@@ -40,7 +41,7 @@ public class GetUserDetailsTool {
 
         this.tool = new Tool(
                 GET_USER_DETAILS_TOOL_NAME,
-                "Retrieve comprehensive information about a Codeforces user including rating, country, organization, achievements, and profile details.",
+                GET_USER_DETAILS_TOOL_DESCRIPTION,
                 GET_USER_DETAILS_SCHEMA
         );
 

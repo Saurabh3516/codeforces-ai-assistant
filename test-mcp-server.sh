@@ -31,3 +31,5 @@ EOF
 echo ""
 echo "🔍 Test completed. If you see JSON responses above, the server is working!"
 echo "📝 The empty input error suggests Claude Desktop isn't sending proper MCP messages."
+
+
