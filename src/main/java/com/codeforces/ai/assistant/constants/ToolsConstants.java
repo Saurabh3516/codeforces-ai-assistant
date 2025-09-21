@@ -15,6 +15,12 @@ public class ToolsConstants {
     public static final String SEARCH_PROBLEMS_SCHEMA_FILE_PATH = "/schema/search_problems_request_schema.json";
     public static final String SEARCH_PROBLEMS_SCHEMA = CommonUtils.loadSchemaJsonFromFile(SEARCH_PROBLEMS_SCHEMA_FILE_PATH).toString();
 
+    // Get User Submissions Tool Constants
+    public static final String GET_USER_SUBMISSIONS_TOOL_NAME = "get_user_submissions";
+    public static final String GET_USER_SUBMISSIONS_TOOL_DESCRIPTION = "Retrieve submissions of a specified Codeforces user with pagination support";
+    public static final String GET_USER_SUBMISSIONS_SCHEMA_FILE_PATH = "/schema/user_submissions_request_schema.json";
+    public static final String GET_USER_SUBMISSIONS_SCHEMA = CommonUtils.loadSchemaJsonFromFile(GET_USER_SUBMISSIONS_SCHEMA_FILE_PATH).toString();
+
     // Parameter names for get_user_details tool
     public static final String HANDLE = "handle";
     
@@ -23,4 +29,8 @@ public class ToolsConstants {
     public static final String MIN_RATING = "min_rating";
     public static final String MAX_RATING = "max_rating";
     public static final String LIMIT = "limit";
+    
+    // Parameter names for get_user_submissions tool
+    public static final String FROM = "from";
+    public static final String COUNT = "count";
 }

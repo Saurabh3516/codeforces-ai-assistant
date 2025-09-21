@@ -2,6 +2,7 @@ package com.codeforces.ai.assistant.server;
 
 import com.codeforces.ai.assistant.services.CodeforcesService;
 import com.codeforces.ai.assistant.tools.GetUserDetailsTool;
+import com.codeforces.ai.assistant.tools.GetUserSubmissionsTool;
 import com.codeforces.ai.assistant.tools.SearchProblemsTool;
 import io.modelcontextprotocol.server.McpServer;
 import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
@@ -26,6 +27,7 @@ public class CodeforcesAIAssistantServer {
     private final CodeforcesService codeforcesService;
     private final GetUserDetailsTool getUserDetailsTool;
     private final SearchProblemsTool searchProblemsTool;
+    private final GetUserSubmissionsTool getUserSubmissionsTool;
 
     public CodeforcesAIAssistantServer() {
         // Initialize Codeforces API (no authentication for public endpoints)
@@ -37,6 +39,7 @@ public class CodeforcesAIAssistantServer {
         // Initialize tools
         this.getUserDetailsTool = new GetUserDetailsTool(codeforcesService);
         this.searchProblemsTool = new SearchProblemsTool(codeforcesService);
+        this.getUserSubmissionsTool = new GetUserSubmissionsTool(codeforcesService);
 
         logger.info("Codeforces AI Assistant Server initialized");
     }
@@ -76,6 +79,10 @@ public class CodeforcesAIAssistantServer {
                     .toolCall(
                             searchProblemsTool.getTool(),
                             searchProblemsTool::handle
+                    )
+                    .toolCall(
+                            getUserSubmissionsTool.getTool(),
+                            getUserSubmissionsTool::handle
                     )
                     .build();
 
