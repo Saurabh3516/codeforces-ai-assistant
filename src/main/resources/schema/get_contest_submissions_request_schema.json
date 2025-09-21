@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "contest_id": {
+      "type": "integer",
+      "description": "Contest ID to get submissions for",
+      "minimum": 1
+    },
+    "handle": {
+      "type": "string",
+      "description": "Handle to filter submissions by user",
+      "minLength": 1,
+      "maxLength": 24
+    },
+    "from": {
+      "type": "integer",
+      "description": "1-based index of the first submission to return",
+      "minimum": 1
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of submissions to return",
+      "minimum": 1,
+      "maximum": 100000
+    }
+  },
+  "required": ["contest_id"],
+  "additionalProperties": false
+}

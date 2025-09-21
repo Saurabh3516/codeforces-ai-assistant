@@ -4,10 +4,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.covariance.codeforcesapi.CodeforcesApi;
 import ru.covariance.codeforcesapi.CodeforcesApiException;
-import ru.covariance.codeforcesapi.entities.Problem;
-import ru.covariance.codeforcesapi.entities.Problemset;
-import ru.covariance.codeforcesapi.entities.Submission;
-import ru.covariance.codeforcesapi.entities.User;
+import ru.covariance.codeforcesapi.entities.*;
+
+import java.util.stream.Collectors;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -126,6 +125,142 @@ public class CodeforcesService {
             
         } catch (CodeforcesApiException e) {
             logger.error("Failed to fetch submissions for handle '{}': {}", handle, e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get list of contests (regular or gym)
+     * 
+     * @param gym If true, returns gym contests. If false, returns regular contests. If null, returns all contests.
+     * @return List of contests
+     * @throws CodeforcesApiException if API call fails
+     */
+    public List<Contest> getContests(Boolean gym) throws CodeforcesApiException {
+        logger.debug("Fetching contests with gym filter: {}", gym);
+        
+        try {
+            List<Contest> contests = codeforcesApi.contestList(gym);
+            
+            logger.debug("Successfully fetched {} contests", contests.size());
+            
+            return contests;
+            
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch contests: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get contest standings/leaderboard
+     */
+    public ContestStandings getContestStandings(int contestId, Integer from, Integer count, 
+                                               List<String> handles, Integer room, Boolean showUnofficial) throws CodeforcesApiException {
+        logger.debug("Fetching contest standings for contest: {}", contestId);
+        
+        try {
+            return codeforcesApi.contestStanding(contestId, from, count, handles, room, showUnofficial);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch contest standings: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get contest submissions
+     */
+    public List<Submission> getContestSubmissions(int contestId, String handle, Integer from, Integer count) throws CodeforcesApiException {
+        logger.debug("Fetching contest submissions for contest: {}, handle: {}", contestId, handle);
+        
+        try {
+            return codeforcesApi.contestStatus(contestId, handle, from, count);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch contest submissions: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get contest rating changes
+     */
+    public List<RatingChange> getContestRatingChanges(int contestId) throws CodeforcesApiException {
+        logger.debug("Fetching rating changes for contest: {}", contestId);
+        
+        try {
+            return codeforcesApi.contestRatingChanges(contestId);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch contest rating changes: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get user rating history
+     */
+    public List<RatingChange> getUserRatingHistory(String handle) throws CodeforcesApiException {
+        logger.debug("Fetching rating history for handle: {}", handle);
+        
+        try {
+            return codeforcesApi.userRating(handle);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch user rating history: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get list of rated users
+     */
+    public List<User> getRatedUsers(boolean activeOnly) throws CodeforcesApiException {
+        logger.debug("Fetching rated users, activeOnly: {}", activeOnly);
+        
+        try {
+            return codeforcesApi.userRatedList(activeOnly);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch rated users: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get recent submissions across platform
+     */
+    public List<Submission> getRecentSubmissions(int count, String problemsetName) throws CodeforcesApiException {
+        logger.debug("Fetching recent submissions, count: {}, problemsetName: {}", count, problemsetName);
+        
+        try {
+            return codeforcesApi.problemsetRecentStatus(count, problemsetName);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch recent submissions: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get recent actions on platform
+     */
+    public List<RecentAction> getRecentActions(int maxCount) throws CodeforcesApiException {
+        logger.debug("Fetching recent actions, maxCount: {}", maxCount);
+        
+        try {
+            return codeforcesApi.recentActions(maxCount);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch recent actions: {}", e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Get user blog entries
+     */
+    public List<BlogEntry> getUserBlogs(String handle) throws CodeforcesApiException {
+        logger.debug("Fetching blog entries for handle: {}", handle);
+        
+        try {
+            return codeforcesApi.userBlogEntries(handle);
+        } catch (CodeforcesApiException e) {
+            logger.error("Failed to fetch user blog entries: {}", e.getMessage());
             throw e;
         }
     }

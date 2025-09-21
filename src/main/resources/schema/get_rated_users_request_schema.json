@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "active_only": {
+      "type": "boolean",
+      "description": "If true, return only users who participated in rated contests during the last month"
+    }
+  },
+  "additionalProperties": false
+}
