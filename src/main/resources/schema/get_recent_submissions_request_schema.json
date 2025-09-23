@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "integer",
+      "description": "Number of recent submissions to return",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 10
+    },
+    "problemset_name": {
+      "type": "string",
+      "description": "Custom problemset short name (e.g., 'acmsguru')"
+    }
+  },
+  "additionalProperties": false
+}
