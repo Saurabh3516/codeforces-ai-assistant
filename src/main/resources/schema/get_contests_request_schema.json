@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "gym": {
+      "type": "boolean",
+      "description": "If true, returns gym contests. If false, returns regular contests. If omitted, returns all contests."
+    }
+  },
+  "additionalProperties": false
+}
