@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "contest_id": {
+      "type": "integer",
+      "description": "Contest ID to get rating changes for",
+      "minimum": 1
+    }
+  },
+  "required": ["contest_id"],
+  "additionalProperties": false
+}
