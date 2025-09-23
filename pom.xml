@@ -27,18 +27,22 @@
     </properties>
 
     <dependencies>
-        <!-- Codeforces API dependency -->
+        <!-- Codeforces API dependency - Local JAR -->
         <dependency>
             <groupId>ru.covariance</groupId>
             <artifactId>codeforces-api</artifactId>
             <version>0.0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/codeforces-api-0.0.1-with-dependencies.jar</systemPath>
         </dependency>
 
-        <!-- MCP Java SDK dependency -->
+        <!-- MCP Java SDK dependency - Local JAR -->
         <dependency>
             <groupId>io.modelcontextprotocol.sdk</groupId>
             <artifactId>mcp</artifactId>
             <version>0.13.0-SNAPSHOT</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/mcp-0.13.0-SNAPSHOT.jar</systemPath>
         </dependency>
 
         <!-- Jackson for JSON processing -->
@@ -46,6 +50,20 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- Project Reactor - Required by MCP SDK -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-core</artifactId>
+            <version>3.5.10</version>
+        </dependency>
+        
+        <!-- JSON Schema Validator (required by MCP SDK) -->
+        <dependency>
+            <groupId>com.networknt</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>1.0.87</version>
         </dependency>
 
         <!-- Logging -->
@@ -145,6 +163,83 @@
                     <includeProjectDependencies>true</includeProjectDependencies>
                     <includePluginDependencies>false</includePluginDependencies>
                 </configuration>
+            </plugin>
+
+            <!-- Maven AntRun Plugin to extract system dependencies -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>extract-system-deps</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <echo message="Extracting system dependencies..."/>
+                                <unzip src="${project.basedir}/libs/codeforces-api-0.0.1-with-dependencies.jar"
+                                       dest="${project.build.directory}/classes"
+                                       overwrite="true">
+                                    <patternset>
+                                        <include name="**/*.class"/>
+                                        <include name="**/*.properties"/>
+                                        <include name="**/*.xml"/>
+                                        <exclude name="META-INF/MANIFEST.MF"/>
+                                    </patternset>
+                                </unzip>
+                                <unzip src="${project.basedir}/libs/mcp-0.13.0-SNAPSHOT.jar"
+                                       dest="${project.build.directory}/classes"
+                                       overwrite="true">
+                                    <patternset>
+                                        <include name="**/*.class"/>
+                                        <include name="**/*.properties"/>
+                                        <include name="**/*.xml"/>
+                                        <exclude name="META-INF/MANIFEST.MF"/>
+                                    </patternset>
+                                </unzip>
+                                <echo message="System dependencies extracted successfully"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Maven Shade Plugin for creating fat JAR with all dependencies -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.4.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <finalName>codeforces-ai-assistant-with-dependencies</finalName>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.codeforces.ai.assistant.application.Main</mainClass>
+                                </transformer>
+                                <!-- Handle META-INF/services files -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

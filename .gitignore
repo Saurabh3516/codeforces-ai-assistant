@@ -23,8 +23,9 @@ Thumbs.db
 # Java compiled classes (backup)
 *.class
 
-# Package files
+# Package files (exclude libs folder from jar ignore)
 *.jar
+!libs/*.jar
 *.war
 *.ear
 
