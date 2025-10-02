@@ -36,8 +36,9 @@ An intelligent **MCP (Model Context Protocol) server** that brings Codeforces co
 **Perfect for trying out the tools without any setup!**
 
 1. **Download the JAR**:
-   - Go to [GitHub Releases](https://github.com/Saurabh3516/codeforces-ai-assistant/releases)
-   - Download `codeforces-ai-assistant-with-dependencies.jar`
+   - Clone this repository or download the JAR directly
+   - Get `target/codeforces-ai-assistant-with-dependencies.jar` (build with `mvn clean package`)
+   - Or download the pre-built JAR from the repository
    - Place it anywhere on your system
 
 2. **Configure Claude Desktop**:
@@ -55,7 +56,7 @@ An intelligent **MCP (Model Context Protocol) server** that brings Codeforces co
    }
    ```
    
-3. **Restart Claude Desktop** and look for the 🔧 hammer icon!
+3. **Restart Claude Desktop** and check **Claude > Settings > Developer** to verify the MCP server is connected!
 
 ### Method 2: Shell Script (For Development/Customization)
 **Perfect if you want to modify the code or contribute!**
@@ -505,7 +506,7 @@ Common Pitfalls:
 - **Use absolute paths** to avoid path resolution issues
 - **Avoid spaces in directory names** when possible
 - **Restart Claude Desktop** completely after config changes
-- **Look for 🔧 hammer icon** to confirm MCP server is loaded
+- **Check Claude > Settings > Developer** to confirm MCP server is loaded
 
 ## 🚨 Troubleshooting
 
@@ -563,7 +564,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 - **GitHub Issues**: [Report bugs or request features](https://github.com/Saurabh3516/codeforces-ai-assistant/issues)
 - **Discussions**: [Join the conversation](https://github.com/Saurabh3516/codeforces-ai-assistant/discussions)
-- **LinkedIn**: [Connect with the developer](https://linkedin.com/in/saurabh-mishra-profile)
+- **LinkedIn**: [Connect with the developer](https://www.linkedin.com/in/saurabh-mishra-321060190/)
+- **Codeforces**: [Check out the developer's profile](https://codeforces.com/profile/mishras839392)
 
 ---
 
