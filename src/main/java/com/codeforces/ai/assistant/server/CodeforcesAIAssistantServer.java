@@ -176,7 +176,7 @@ public class CodeforcesAIAssistantServer {
             try {
                 // Use PORT environment variable if available (Railway), otherwise default to 8080
                 int httpPort = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
-                httpServer = new HttpHealthServer(httpPort);
+                httpServer = new HttpHealthServer(httpPort, codeforcesService);
                 httpServer.start();
                 logger.info("HTTP health server started on port {} for platform compatibility", httpPort);
             } catch (Exception e) {
