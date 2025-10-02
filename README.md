@@ -12,7 +12,7 @@ An intelligent **MCP (Model Context Protocol) server** that brings Codeforces co
 - **👥 Community Data**: Browse rated users and community statistics
 - **📈 Interactive Visualizations**: Generate beautiful rating progression charts and performance analytics
 
-![Rating Progression Analysis](https://github.com/user-attachments/assets/rating-progression-analysis.png)
+![Rating Progression Analysis](docs/images/rating-progression-analysis.png)
 *Interactive rating progression visualization showing journey from Newbie to Expert level*
 
 ## 🛠 Available Tools (12 Total)
