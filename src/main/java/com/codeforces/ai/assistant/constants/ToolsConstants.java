@@ -107,6 +107,7 @@ public class ToolsConstants {
     // Common error messages
     public static final String ERROR_PREFIX = "❌ Error: ";
     public static final String HANDLE_REQUIRED_ERROR = "Handle is required and cannot be empty";
+    public static final String CONTEST_ID_REQUIRED_ERROR = "Contest ID is required";
     public static final String USER_NOT_FOUND_ERROR = "User not found with handle: ";
     public static final String CODEFORCES_API_ERROR_PREFIX = "Failed to fetch data: ";
     public static final String INTERNAL_ERROR_PREFIX = "Internal error: ";
@@ -151,4 +152,25 @@ public class ToolsConstants {
     public static final String SEARCH_CRITERIA_HEADER = "## Search Criteria\n";
     public static final String PROBLEMS_LIST_HEADER = "## Problems\n\n";
     public static final String CODEFORCES_CONTEST_URL = "https://codeforces.com/contest/";
+    
+    // "No data found" messages
+    public static final String NO_SUBMISSIONS_FOUND_CONTEST = "🔍 No submissions found for contest ";
+    public static final String NO_RATING_CHANGES_FOUND = "📊 No rating changes found for contest ";
+    public static final String NO_RATED_USERS_FOUND = "👥 No rated users found";
+    public static final String NO_RECENT_SUBMISSIONS_FOUND = "📝 No recent submissions found";
+    public static final String NO_SUBMISSIONS_FOUND_USER = "🔍 No submissions found for user: ";
+    public static final String NO_CONTESTS_FOUND = "🔍 No contests found";
+    public static final String NO_BLOG_ENTRIES_FOUND = "📝 No blog entries found for user: ";
+    public static final String NO_RATING_HISTORY_FOUND = "📊 No rating history found for user: ";
+    public static final String NO_RECENT_ACTIONS_FOUND = "🔄 No recent actions found";
+    
+    // Additional messages
+    public static final String CONTEST_NOT_RATED_MESSAGE = " (contest may not be rated or not finished yet)";
+    public static final String USER_NO_RATED_CONTESTS_MESSAGE = " (user may not have participated in rated contests)";
+    public static final String TRY_DIFFERENT_FILTERS_MESSAGE = " - try different filters";
+    public static final String INVALID_TIMESTAMP = "Invalid timestamp";
+    
+    // Filter descriptions
+    public static final String ACTIVE_USERS_FILTER = "Active users only (last month)";
+    public static final String ALL_RATED_USERS_FILTER = "All rated users";
 }

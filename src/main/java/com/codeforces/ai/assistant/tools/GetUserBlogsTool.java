@@ -56,7 +56,7 @@ public class GetUserBlogsTool {
                 
                 String handle = (String) arguments.get(HANDLE);
                 if (handle == null || handle.trim().isEmpty()) {
-                    return createErrorResult("Handle is required and cannot be empty");
+                    return createErrorResult(HANDLE_REQUIRED_ERROR);
                 }
                 
                 handle = handle.trim();
@@ -66,7 +66,7 @@ public class GetUserBlogsTool {
                 
                 if (blogEntries.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("📝 No blog entries found for user: " + handle)),
+                        List.of(new TextContent(NO_BLOG_ENTRIES_FOUND + handle)),
                         false
                     );
                 }
@@ -82,11 +82,11 @@ public class GetUserBlogsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch user blog entries: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -158,13 +158,13 @@ public class GetUserBlogsTool {
             return instant.atOffset(ZoneOffset.UTC)
                     .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss UTC"));
         } catch (Exception e) {
-            return "Invalid timestamp";
+            return INVALID_TIMESTAMP;
         }
     }
     
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }

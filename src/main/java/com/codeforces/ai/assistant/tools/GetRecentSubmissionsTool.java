@@ -67,8 +67,8 @@ public class GetRecentSubmissionsTool {
                 
                 if (submissions.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("📝 No recent submissions found" + 
-                                               (problemsetName != null ? " for problemset: " + problemsetName : ""))),
+                        List.of(new TextContent(NO_RECENT_SUBMISSIONS_FOUND + 
+                                (problemsetName != null ? " for problemset: " + problemsetName : ""))),
                         false
                     );
                 }
@@ -84,11 +84,11 @@ public class GetRecentSubmissionsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch recent submissions: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -190,13 +190,13 @@ public class GetRecentSubmissionsTool {
             return instant.atOffset(ZoneOffset.UTC)
                     .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss UTC"));
         } catch (Exception e) {
-            return "Invalid timestamp";
+            return INVALID_TIMESTAMP;
         }
     }
     
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }
