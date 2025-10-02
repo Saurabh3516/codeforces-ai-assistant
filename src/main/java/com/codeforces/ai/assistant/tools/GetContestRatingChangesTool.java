@@ -53,7 +53,7 @@ public class GetContestRatingChangesTool {
                 
                 Integer contestId = (Integer) arguments.get(CONTEST_ID);
                 if (contestId == null) {
-                    return createErrorResult("Contest ID is required");
+                    return createErrorResult(CONTEST_ID_REQUIRED_ERROR);
                 }
                 
                 logger.debug("Fetching rating changes for contest: {}", contestId);
@@ -62,7 +62,7 @@ public class GetContestRatingChangesTool {
                 
                 if (ratingChanges.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("📊 No rating changes found for contest " + contestId + " (contest may not be rated or not finished yet)")),
+                        List.of(new TextContent(NO_RATING_CHANGES_FOUND + contestId + CONTEST_NOT_RATED_MESSAGE)),
                         false
                     );
                 }
@@ -78,11 +78,11 @@ public class GetContestRatingChangesTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch contest rating changes: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -139,21 +139,21 @@ public class GetContestRatingChangesTool {
     }
     
     private String getRank(int rating) {
-        if (rating >= 3000) return "Legendary Grandmaster";
-        if (rating >= 2600) return "International Grandmaster";
-        if (rating >= 2400) return "Grandmaster";
-        if (rating >= 2300) return "International Master";
-        if (rating >= 2100) return "Master";
-        if (rating >= 1900) return "Candidate Master";
-        if (rating >= 1600) return "Expert";
-        if (rating >= 1400) return "Specialist";
-        if (rating >= 1200) return "Pupil";
-        return "Newbie";
+        if (rating >= LEGENDARY_GRANDMASTER_RATING) return RANK_LEGENDARY_GRANDMASTER;
+        if (rating >= INTERNATIONAL_GRANDMASTER_RATING) return RANK_INTERNATIONAL_GRANDMASTER;
+        if (rating >= GRANDMASTER_RATING) return RANK_GRANDMASTER;
+        if (rating >= INTERNATIONAL_MASTER_RATING) return RANK_INTERNATIONAL_MASTER;
+        if (rating >= MASTER_RATING) return RANK_MASTER;
+        if (rating >= CANDIDATE_MASTER_RATING) return RANK_CANDIDATE_MASTER;
+        if (rating >= EXPERT_RATING) return RANK_EXPERT;
+        if (rating >= SPECIALIST_RATING) return RANK_SPECIALIST;
+        if (rating >= PUPIL_RATING) return RANK_PUPIL;
+        return RANK_NEWBIE;
     }
     
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }

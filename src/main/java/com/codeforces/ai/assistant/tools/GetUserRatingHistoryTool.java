@@ -53,7 +53,7 @@ public class GetUserRatingHistoryTool {
                 
                 String handle = (String) arguments.get(HANDLE);
                 if (handle == null || handle.trim().isEmpty()) {
-                    return createErrorResult("Handle is required and cannot be empty");
+                    return createErrorResult(HANDLE_REQUIRED_ERROR);
                 }
                 
                 handle = handle.trim();
@@ -63,7 +63,7 @@ public class GetUserRatingHistoryTool {
                 
                 if (ratingHistory.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("📊 No rating history found for user: " + handle + " (user may not have participated in rated contests)")),
+                        List.of(new TextContent(NO_RATING_HISTORY_FOUND + handle + USER_NO_RATED_CONTESTS_MESSAGE)),
                         false
                     );
                 }
@@ -79,11 +79,11 @@ public class GetUserRatingHistoryTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch user rating history: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }

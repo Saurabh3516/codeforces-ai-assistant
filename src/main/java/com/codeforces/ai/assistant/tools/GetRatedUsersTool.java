@@ -63,7 +63,7 @@ public class GetRatedUsersTool {
                 
                 if (users.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("👥 No rated users found")),
+                        List.of(new TextContent(NO_RATED_USERS_FOUND)),
                         false
                     );
                 }
@@ -79,11 +79,11 @@ public class GetRatedUsersTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch rated users: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -94,7 +94,7 @@ public class GetRatedUsersTool {
         response.append("# 👥 Rated Users List\n\n");
         
         response.append("## User Statistics\n");
-        response.append("**Filter:** ").append(activeOnly ? "Active users only (last month)" : "All rated users").append("\n");
+        response.append("**Filter:** ").append(activeOnly ? ACTIVE_USERS_FILTER : ALL_RATED_USERS_FILTER).append("\n");
         response.append("**Total Users:** ").append(users.size()).append("\n\n");
         
         // Rating distribution

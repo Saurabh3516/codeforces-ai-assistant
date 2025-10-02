@@ -55,7 +55,7 @@ public class GetContestStandingsTool {
                 
                 Integer contestId = (Integer) arguments.get(CONTEST_ID);
                 if (contestId == null) {
-                    return createErrorResult("Contest ID is required");
+                    return createErrorResult(CONTEST_ID_REQUIRED_ERROR);
                 }
                 
                 Integer from = (Integer) arguments.get(FROM);
@@ -79,11 +79,11 @@ public class GetContestStandingsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch contest standings: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -138,7 +138,7 @@ public class GetContestStandingsTool {
     
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }

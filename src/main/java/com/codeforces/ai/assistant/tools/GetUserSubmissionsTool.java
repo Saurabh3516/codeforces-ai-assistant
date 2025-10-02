@@ -68,7 +68,7 @@ public class GetUserSubmissionsTool {
                 
                 // Validate required parameter
                 if (handle == null || handle.trim().isEmpty()) {
-                    return createErrorResult("Handle is required and cannot be empty");
+                    return createErrorResult(HANDLE_REQUIRED_ERROR);
                 }
                 
                 handle = handle.trim();
@@ -80,7 +80,7 @@ public class GetUserSubmissionsTool {
                 
                 if (submissions.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("🔍 No submissions found for user: " + handle + 
+                        List.of(new TextContent(NO_SUBMISSIONS_FOUND_USER + handle + 
                                                (from != null ? " starting from position " + from : ""))),
                         false
                     );
@@ -98,11 +98,11 @@ public class GetUserSubmissionsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch user submissions: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -225,7 +225,7 @@ public class GetUserSubmissionsTool {
      */
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }

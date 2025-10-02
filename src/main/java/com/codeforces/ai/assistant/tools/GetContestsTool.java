@@ -74,7 +74,7 @@ public class GetContestsTool {
                 
                 if (contests.isEmpty()) {
                     return new CallToolResult(
-                        List.of(new TextContent("🔍 No contests found" + 
+                        List.of(new TextContent(NO_CONTESTS_FOUND + 
                                                (gym != null ? (gym ? " (gym contests)" : " (regular contests)") : ""))),
                         false
                     );
@@ -92,11 +92,11 @@ public class GetContestsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch contests: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -223,7 +223,7 @@ public class GetContestsTool {
             return instant.atOffset(ZoneOffset.UTC)
                     .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss UTC"));
         } catch (Exception e) {
-            return "Invalid timestamp";
+            return INVALID_TIMESTAMP;
         }
     }
     
@@ -232,7 +232,7 @@ public class GetContestsTool {
      */
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }
