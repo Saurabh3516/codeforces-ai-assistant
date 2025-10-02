@@ -25,7 +25,7 @@ Thumbs.db
 
 # Package files (exclude libs folder from jar ignore)
 *.jar
-!release/*.jar
+!releases/*.jar
 !libs/*.jar
 *.war
 *.ear
