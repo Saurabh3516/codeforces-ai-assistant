@@ -171,11 +171,28 @@ public class CodeforcesAIAssistantServer {
             logger.info("Server is running on stdio transport - ready for MCP client connections");
             logger.info("Waiting for JSON-RPC messages on stdin...");
 
+            // Start HTTP health server for Railway/deployment platform compatibility
+            HttpHealthServer httpServer = null;
+            try {
+                // Use PORT environment variable if available (Railway), otherwise default to 8080
+                int httpPort = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+                httpServer = new HttpHealthServer(httpPort);
+                httpServer.start();
+                logger.info("HTTP health server started on port {} for platform compatibility", httpPort);
+            } catch (Exception e) {
+                logger.warn("Failed to start HTTP health server: {}", e.getMessage());
+                logger.info("Continuing with stdio-only mode...");
+            }
+
             // Setup shutdown hook
+            final HttpHealthServer finalHttpServer = httpServer;
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 logger.info("Shutting down Codeforces AI Assistant...");
                 try {
                     mcpServer.close();
+                    if (finalHttpServer != null) {
+                        finalHttpServer.stop();
+                    }
                 } catch (Exception e) {
                     logger.error("Error during shutdown: {}", e.getMessage());
                 }
