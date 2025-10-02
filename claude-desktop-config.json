@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "codeforces-ai-assistant": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "{yourJarLocation}/codeforces-ai-assistant-with-dependencies.jar"
+      ]
+    }
+  }
+}
