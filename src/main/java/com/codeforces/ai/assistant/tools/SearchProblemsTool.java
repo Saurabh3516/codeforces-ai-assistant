@@ -65,7 +65,7 @@ public class SearchProblemsTool {
                 Integer minRating = (Integer) arguments.get(MIN_RATING);
                 Integer maxRating = (Integer) arguments.get(MAX_RATING);
                 Integer limitObj = (Integer) arguments.get(LIMIT);
-                int limit = limitObj != null ? limitObj : 20; // Default limit
+                int limit = limitObj != null ? limitObj : DEFAULT_PROBLEMS_LIMIT;
 
                 logger.debug("Searching problems with tags: {}, minRating: {}, maxRating: {}, limit: {}",
                         tags, minRating, maxRating, limit);
@@ -75,7 +75,7 @@ public class SearchProblemsTool {
 
                 if (problems.isEmpty()) {
                     return new CallToolResult(
-                            List.of(new TextContent("No problems found matching your criteria. Try adjusting the tags or rating range.")),
+                            List.of(new TextContent(NO_PROBLEMS_FOUND_MESSAGE)),
                             false
                     );
                 }
@@ -92,11 +92,11 @@ public class SearchProblemsTool {
 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to search problems: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -108,10 +108,10 @@ public class SearchProblemsTool {
         StringBuilder response = new StringBuilder();
 
         // Header with search criteria
-        response.append("# Codeforces Problems Search Results\n\n");
+        response.append(PROBLEMS_SEARCH_HEADER);
 
         // Search criteria summary
-        response.append("## Search Criteria\n");
+        response.append(SEARCH_CRITERIA_HEADER);
         if (tags != null && !tags.isEmpty()) {
             response.append("**Tags:** ").append(String.join(", ", tags)).append("\n");
         }
@@ -124,7 +124,7 @@ public class SearchProblemsTool {
         response.append("**Results:** ").append(problems.size()).append(" problems (randomized)\n\n");
 
         // Problems list
-        response.append("## Problems\n\n");
+        response.append(PROBLEMS_LIST_HEADER);
 
         for (int i = 0; i < problems.size(); i++) {
             Problem problem = problems.get(i);
@@ -144,7 +144,7 @@ public class SearchProblemsTool {
             }
 
             // Problem URL
-            response.append("- **URL:** https://codeforces.com/contest/")
+            response.append("- **URL:** ").append(CODEFORCES_CONTEST_URL)
                     .append(problem.getContestId())
                     .append("/problem/")
                     .append(problem.getIndex())
@@ -163,7 +163,7 @@ public class SearchProblemsTool {
      */
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-                List.of(new TextContent(" Error: " + errorMessage)),
+                List.of(new TextContent(ERROR_PREFIX + errorMessage)),
                 true
         );
     }
