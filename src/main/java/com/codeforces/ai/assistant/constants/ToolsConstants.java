@@ -103,4 +103,52 @@ public class ToolsConstants {
     // Parameter names for recent actions/submissions
     public static final String MAX_COUNT = "max_count";
     public static final String PROBLEMSET_NAME = "problemset_name";
+    
+    // Common error messages
+    public static final String ERROR_PREFIX = "❌ Error: ";
+    public static final String HANDLE_REQUIRED_ERROR = "Handle is required and cannot be empty";
+    public static final String USER_NOT_FOUND_ERROR = "User not found with handle: ";
+    public static final String CODEFORCES_API_ERROR_PREFIX = "Failed to fetch data: ";
+    public static final String INTERNAL_ERROR_PREFIX = "Internal error: ";
+    
+    // Common response headers and formatting
+    public static final String CODEFORCES_USER_PROFILE_HEADER = "# Codeforces User Profile\n\n";
+    public static final String BASIC_INFORMATION_HEADER = "## Basic Information\n";
+    public static final String PROFILE_HEADER = "\n## Profile\n";
+    public static final String LOCATION_ORG_HEADER = "\n## Location & Organization\n";
+    public static final String COMPETITIVE_STATS_HEADER = "\n## Competitive Programming Stats\n";
+    public static final String ACCOUNT_INFO_HEADER = "\n## Account Information\n";
+    public static final String COMMUNITY_HEADER = "\n## Community\n";
+    public static final String DATA_RETRIEVED_FOOTER = "\n---\n*Data retrieved from Codeforces API*";
+    
+    // Codeforces rank names
+    public static final String RANK_LEGENDARY_GRANDMASTER = "Legendary Grandmaster";
+    public static final String RANK_INTERNATIONAL_GRANDMASTER = "International Grandmaster";
+    public static final String RANK_GRANDMASTER = "Grandmaster";
+    public static final String RANK_INTERNATIONAL_MASTER = "International Master";
+    public static final String RANK_MASTER = "Master";
+    public static final String RANK_CANDIDATE_MASTER = "Candidate Master";
+    public static final String RANK_EXPERT = "Expert";
+    public static final String RANK_SPECIALIST = "Specialist";
+    public static final String RANK_PUPIL = "Pupil";
+    public static final String RANK_NEWBIE = "Newbie";
+    
+    // Rating thresholds
+    public static final int LEGENDARY_GRANDMASTER_RATING = 3000;
+    public static final int INTERNATIONAL_GRANDMASTER_RATING = 2600;
+    public static final int GRANDMASTER_RATING = 2400;
+    public static final int INTERNATIONAL_MASTER_RATING = 2300;
+    public static final int MASTER_RATING = 2100;
+    public static final int CANDIDATE_MASTER_RATING = 1900;
+    public static final int EXPERT_RATING = 1600;
+    public static final int SPECIALIST_RATING = 1400;
+    public static final int PUPIL_RATING = 1200;
+    
+    // Default values
+    public static final int DEFAULT_PROBLEMS_LIMIT = 20;
+    public static final String NO_PROBLEMS_FOUND_MESSAGE = "No problems found matching your criteria. Try adjusting the tags or rating range.";
+    public static final String PROBLEMS_SEARCH_HEADER = "# Codeforces Problems Search Results\n\n";
+    public static final String SEARCH_CRITERIA_HEADER = "## Search Criteria\n";
+    public static final String PROBLEMS_LIST_HEADER = "## Problems\n\n";
+    public static final String CODEFORCES_CONTEST_URL = "https://codeforces.com/contest/";
 }

@@ -142,21 +142,21 @@ public class GetUserRatingHistoryTool {
     }
     
     private String getRank(int rating) {
-        if (rating >= 3000) return "Legendary Grandmaster";
-        if (rating >= 2600) return "International Grandmaster";
-        if (rating >= 2400) return "Grandmaster";
-        if (rating >= 2300) return "International Master";
-        if (rating >= 2100) return "Master";
-        if (rating >= 1900) return "Candidate Master";
-        if (rating >= 1600) return "Expert";
-        if (rating >= 1400) return "Specialist";
-        if (rating >= 1200) return "Pupil";
-        return "Newbie";
+        if (rating >= LEGENDARY_GRANDMASTER_RATING) return RANK_LEGENDARY_GRANDMASTER;
+        if (rating >= INTERNATIONAL_GRANDMASTER_RATING) return RANK_INTERNATIONAL_GRANDMASTER;
+        if (rating >= GRANDMASTER_RATING) return RANK_GRANDMASTER;
+        if (rating >= INTERNATIONAL_MASTER_RATING) return RANK_INTERNATIONAL_MASTER;
+        if (rating >= MASTER_RATING) return RANK_MASTER;
+        if (rating >= CANDIDATE_MASTER_RATING) return RANK_CANDIDATE_MASTER;
+        if (rating >= EXPERT_RATING) return RANK_EXPERT;
+        if (rating >= SPECIALIST_RATING) return RANK_SPECIALIST;
+        if (rating >= PUPIL_RATING) return RANK_PUPIL;
+        return RANK_NEWBIE;
     }
     
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent("❌ Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }

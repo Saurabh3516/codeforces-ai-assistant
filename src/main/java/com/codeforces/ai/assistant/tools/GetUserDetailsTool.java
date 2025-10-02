@@ -68,7 +68,7 @@ public class GetUserDetailsTool {
                 
                 String handle = (String) arguments.get(HANDLE);
                 if (handle == null || handle.trim().isEmpty()) {
-                    return createErrorResult("Handle is required and cannot be empty");
+                    return createErrorResult(HANDLE_REQUIRED_ERROR);
                 }
                 
                 handle = handle.trim();
@@ -78,7 +78,7 @@ public class GetUserDetailsTool {
                 Optional<User> userOpt = codeforcesService.getUserInfo(handle);
                 
                 if (userOpt.isEmpty()) {
-                    return createErrorResult("User not found with handle: " + handle);
+                    return createErrorResult(USER_NOT_FOUND_ERROR + handle);
                 }
                 
                 User user = userOpt.get();
@@ -95,11 +95,11 @@ public class GetUserDetailsTool {
                 
             } catch (CodeforcesApiException e) {
                 logger.error("Codeforces API error: {}", e.getMessage());
-                return createErrorResult("Failed to fetch user data: " + e.getMessage());
+                return createErrorResult(CODEFORCES_API_ERROR_PREFIX + e.getMessage());
                 
             } catch (Exception e) {
                 logger.error("Unexpected error processing request: {}", e.getMessage(), e);
-                return createErrorResult("Internal error: " + e.getMessage());
+                return createErrorResult(INTERNAL_ERROR_PREFIX + e.getMessage());
             }
         });
     }
@@ -110,10 +110,10 @@ public class GetUserDetailsTool {
     private String buildUserDetailsResponse(User user) {
         StringBuilder response = new StringBuilder();
         
-        response.append("#Codeforces User Profile\n\n");
+        response.append(CODEFORCES_USER_PROFILE_HEADER);
         
         // Basic Information
-        response.append("## Basic Information\n");
+        response.append(BASIC_INFORMATION_HEADER);
         response.append("**Handle:** ").append(user.getHandle()).append("\n");
         
         if (user.getFirstName() != null && !user.getFirstName().isEmpty()) {
@@ -129,7 +129,7 @@ public class GetUserDetailsTool {
         }
         
         // Profile & Avatar
-        response.append("\n## Profile\n");
+        response.append(PROFILE_HEADER);
         if (user.getAvatar() != null && !user.getAvatar().isEmpty()) {
             response.append("**Profile Picture:** ").append(user.getAvatar()).append("\n");
         }
@@ -140,7 +140,7 @@ public class GetUserDetailsTool {
         
         // Location & Organization
         if (user.getCountry() != null || user.getCity() != null || user.getOrganization() != null) {
-            response.append("\n## Location & Organization\n");
+            response.append(LOCATION_ORG_HEADER);
             
             if (user.getCountry() != null && !user.getCountry().isEmpty()) {
                 response.append("**Country:** ").append(user.getCountry()).append("\n");
@@ -156,7 +156,7 @@ public class GetUserDetailsTool {
         }
         
         // Competitive Programming Stats
-        response.append("\n## Competitive Programming Stats\n");
+        response.append(COMPETITIVE_STATS_HEADER);
         
         if (user.getRating() != 0) {
             response.append("**Current Rating:** ").append(user.getRating()).append("\n");
@@ -176,7 +176,7 @@ public class GetUserDetailsTool {
         
         // Registration & Activity
         if (user.getRegistrationTimeSeconds() != 0) {
-            response.append("\n## Account Information\n");
+            response.append(ACCOUNT_INFO_HEADER);
             response.append("**Registration Date:** ").append(
                 java.time.Instant.ofEpochSecond(user.getRegistrationTimeSeconds())
                     .toString().substring(0, 10)
@@ -191,15 +191,14 @@ public class GetUserDetailsTool {
         }
         
         // Contribution & Friends
-        response.append("\n## Community\n");
+        response.append(COMMUNITY_HEADER);
         response.append("**Contribution:** ").append(user.getContribution()).append("\n");
         
         if (user.getFriendOfCount() > 0) {
             response.append("**Friend of Count:** ").append(user.getFriendOfCount()).append(" users\n");
         }
         
-        response.append("\n---\n");
-        response.append("*Data retrieved from Codeforces API*");
+        response.append(DATA_RETRIEVED_FOOTER);
         
         return response.toString();
     }
@@ -209,7 +208,7 @@ public class GetUserDetailsTool {
      */
     private CallToolResult createErrorResult(String errorMessage) {
         return new CallToolResult(
-            List.of(new TextContent(" Error: " + errorMessage)),
+            List.of(new TextContent(ERROR_PREFIX + errorMessage)),
             true
         );
     }
