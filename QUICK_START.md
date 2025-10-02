@@ -5,9 +5,10 @@ Get Codeforces competitive programming insights directly in Claude Desktop with 
 ## ⚡ 3-Step Setup (2 minutes)
 
 ### Step 1: Download the JAR File
-1. Go to [GitHub Releases](https://github.com/Saurabh3516/codeforces-ai-assistant/releases)
-2. Download `codeforces-ai-assistant-with-dependencies.jar`
-3. Save it anywhere on your system (remember the full path!)
+1. Clone this repository: `git clone https://github.com/Saurabh3516/codeforces-ai-assistant.git`
+2. Build the JAR: `cd codeforces-ai-assistant && mvn clean package`
+3. Get the JAR: `target/codeforces-ai-assistant-with-dependencies.jar`
+4. Save it anywhere on your system (remember the full path!)
 
 ### Step 2: Configure Claude Desktop
 1. Open Claude Desktop configuration file:
@@ -48,7 +49,7 @@ Get Codeforces competitive programming insights directly in Claude Desktop with 
 ### Step 3: Restart Claude Desktop
 1. Completely quit Claude Desktop
 2. Restart Claude Desktop
-3. Look for the 🔧 hammer icon - you now have Codeforces tools!
+3. Check **Claude > Settings > Developer** to verify the MCP server is connected - you now have Codeforces tools!
 
 ## 🎯 Available Tools
 
@@ -82,7 +83,7 @@ You should see detailed information about the user including rating, rank, and s
 - **Solution**: Use the **full absolute path** to your JAR file (no `~` or relative paths)
 
 **Issue**: Tools not appearing
-- **Solution**: Completely quit and restart Claude Desktop, look for 🔧 hammer icon
+- **Solution**: Completely quit and restart Claude Desktop, then check **Claude > Settings > Developer**
 
 **Issue**: Path with spaces causing problems
 - **Solution**: Make sure your path is properly quoted in the JSON configuration
